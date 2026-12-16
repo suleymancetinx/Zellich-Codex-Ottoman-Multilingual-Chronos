@@ -12,7 +12,7 @@
 
 <style>
 /* ═══════════════════════════════════════════
-   RESET & KÖK DEĞİŞKENLER (Süleyman Çetin kodladı sence hatalı yer var mı kral?
+   RESET & KÖK DEĞİŞKENLER
 ═══════════════════════════════════════════ */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -111,89 +111,81 @@ body {
 ═══════════════════════════════════════════ */
 .top-header {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
   align-items: center;
-  padding: clamp(5px,2vw,9px) 0 clamp(4px,1.5vw,7px);
+  column-gap: clamp(4px, 2vw, 12px);
+  padding: clamp(12px,3.4vw,18px) clamp(14px,4.4vw,22px) clamp(9px,2.8vw,13px);
 }
 
 /* Sol blok: Rumi yıl + ay üst üste, sola yasla */
 .top-rumi-block {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-left: clamp(10px, 3.5vw, 18px);
-  gap: 1px;
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: clamp(2px,.8vw,4px); min-width: 0;
 }
 
 /* Sağ blok: Hicri yıl + ay üst üste, SAĞA yasla */
 .top-hijri-block {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;          /* sağa yasla */
-  padding-right: clamp(10px, 3.5vw, 18px);
-  gap: 1px;
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: clamp(2px,.8vw,4px); min-width: 0;
 }
 /* Her iki yıl bloğu: ay-yıldıza yakın, kendi köşesine yaslanmış */
 .year-rumi {
-  font-family: 'Scheherazade New', 'Amiri', serif;
-  font-size: clamp(26px, 8.5vw, 40px);
+  font-family: 'Scheherazade New','Amiri',serif;
+  font-size: clamp(26px, 8vw, 36px);
   font-weight: 700;
-  line-height: 1;
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
+  line-height: 1.05;
+  display: flex; align-items: center;
+  gap: clamp(5px, 1.6vw, 8px);
   direction: ltr;
 }
 .year-hijri {
-  font-family: 'Scheherazade New', 'Amiri', serif;
-  font-size: clamp(22px, 7vw, 33px);
+  font-family: 'Scheherazade New','Amiri',serif;
+  font-size: clamp(26px, 8vw, 36px);
   font-weight: 700;
-  line-height: 1;
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  direction: ltr;   /* ١٤٤٧ هـ soldan sağa: rakam önce, هـ sonra */
+  line-height: 1.05;
+  display: flex; align-items: center;
+  gap: clamp(5px, 1.6vw, 8px);
+  direction: ltr;
 }
 /* ر ve هـ → küçük, zarif, soluk */
 .year-suffix {
-  font-family: 'Scheherazade New', 'Amiri', serif;
-  font-size: clamp(12px, 3.5vw, 17px);  /* büyütüldü */
-  font-weight: 400;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.7em; height: 1.7em; padding: 0 .35em;
+  font-family: 'Scheherazade New','Amiri',serif;
+  font-size: clamp(11px, 3.2vw, 15px);
+  font-weight: 700; line-height: 1;
   color: var(--ink2);
-  opacity: .75;
-  line-height: 1;
-  align-self: flex-end;
-  margin-bottom: 3px;
-}
-.crescent-box {
-  padding: 0 clamp(4px, 2vw, 8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 1px solid rgba(58,46,26,.55);
+  border-radius: 999px;
   flex-shrink: 0;
 }
+.crescent-box {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 clamp(2px,1.5vw,8px);
+  color: var(--ink);
+}
 .crescent-box svg {
-  width:  clamp(40px, 12vw, 58px);
-  height: clamp(40px, 12vw, 58px);
+  width: clamp(48px, 14vw, 66px);
+  height: clamp(48px, 14vw, 66px);
+  display: block;
 }
 
 /* top-months kaldırıldı — yıl+ay blokları top-header içinde */
 .month-rumi {
   font-family: 'Amiri', serif;
-  font-size: clamp(20px, 6.5vw, 30px);  /* biraz büyütüldü */
+  font-size: clamp(18px, 5.6vw, 25px);
   font-weight: 700;
+  line-height: 1.2;
   text-align: left;
   direction: ltr;
-  line-height: 1.1;
-
 }
 .month-hijri {
   font-family: 'Amiri', serif;
-  font-size: clamp(16px, 5.5vw, 26px);
+  font-size: clamp(18px, 5.6vw, 25px);
   font-weight: 700;
+  line-height: 1.2;
   text-align: right;
   direction: rtl;
-  line-height: 1.1;
 }
 
 /* ═══════════════════════════════════════════
@@ -208,16 +200,18 @@ body {
 }
 .big-num-divider { background: var(--line); }
 .big-num {
+  position: relative;
   text-align: center;
-  padding: 2px clamp(4px,2vw,10px);
+  padding: clamp(17px,4.8vw,24px) 0 clamp(2px,1vw,6px);
+  min-width: 0;
 }
-.big-num span {
+.big-num .num {
   font-family: 'Amiri', serif;
-  font-size: clamp(100px, 37vw, 195px);  /* ~%25 büyütme */
+  font-size: clamp(84px, 30vw, 185px);
   font-weight: 700;
   display: block;
-  line-height: .80;
-  letter-spacing: -5px;
+  line-height: .82;
+  letter-spacing: -3px;
 }
 
 /* ═══════════════════════════════════════════
@@ -225,99 +219,82 @@ body {
 ═══════════════════════════════════════════ */
 .ottoman-row {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);
   align-items: center;
-  padding: clamp(4px,1.5vw,6px) clamp(8px,3vw,14px);
+  gap: clamp(6px, 2vw, 12px);
+  padding: clamp(9px,2.8vw,13px) clamp(12px,3.8vw,18px);
   border-bottom: 1.5px solid var(--line);
-  gap: clamp(3px,1.5vw,6px);
   background: linear-gradient(to bottom, #ede4ca, var(--paper));
 }
 
 /* Sol: Halk takvimi */
 .ott-left, .ott-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1px;
-  min-width: clamp(60px, 19vw, 85px);
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 3px; min-width: 0;
 }
-.ott-left  { align-items: flex-start; }
-.ott-right { align-items: flex-end;   }
+.ott-left {
+  align-items: flex-start; text-align: left;
+}
+.ott-right {
+  align-items: flex-end; text-align: right;
+}
 
 .halk-ar {
-  font-family: 'Scheherazade New', 'Amiri', serif;
-  font-size: clamp(12px, 4vw, 16px);
-  font-weight: 700;
-  direction: rtl;
-  color: var(--ink);
-  line-height: 1.1;
+  font-family: 'Scheherazade New','Amiri',serif;
+  font-size: clamp(15px, 4.4vw, 19px);
+  font-weight: 700; direction: rtl; line-height: 1.25; color: var(--ink);
 }
 .halk-tr {
   font-family: 'IM Fell English', serif;
-  font-size: clamp(6px, 1.8vw, 7.5px);
-  font-style: italic;
-  color: var(--ink2);
-  line-height: 1.2;
+  font-size: clamp(8px, 2.2vw, 9.5px);
+  font-style: italic; line-height: 1.3; color: var(--ink2);
 }
 .halk-gun {
-  font-family: 'Scheherazade New', 'Amiri', serif;
-  font-size: clamp(9px, 2.8vw, 11px);
-  color: var(--ink2);
-  line-height: 1.2;
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(9.5px, 2.7vw, 11.5px);
+  line-height: 1.3; color: var(--ink);
 }
 
 /* Orta: Miladi tarih + Celali */
-.ott-center { text-align: center; }
+.ott-center {
+  text-align: center; min-width: 0;
+}
 
 /* "12 Mayıs  Salı" — büyük, belirgin */
 .ott-miladi {
   font-family: 'Cinzel', serif;
-  font-size: clamp(14px, 4.5vw, 20px);
-  font-weight: 700;
-  display: block;
-  line-height: 1.2;
-  letter-spacing: .5px;
-  color: var(--ink);
+  font-size: clamp(14px, 4.3vw, 19px);
+  font-weight: 700; display: block;
+  line-height: 1.25; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--ink);
 }
 
 /* Celali / Hicri Şemsi — Farsça, altında */
 .ott-celali {
-  font-family: 'Scheherazade New', 'Amiri', serif;
-  font-size: clamp(11px, 3.5vw, 15px);
-  font-weight: 700;
-  direction: rtl;
-  display: block;
-  color: var(--ink2);
-  margin-top: 3px;
-  line-height: 1.3;
+  font-family: 'Scheherazade New','Amiri',serif;
+  font-size: clamp(12px, 3.6vw, 16px);
+  font-weight: 700; direction: rtl;
+  display: inline-block; line-height: 1.3; color: var(--ink2);
+  margin-top: 5px; padding-top: 4px;
+  border-top: 1px solid rgba(13,13,13,.28);
 }
 
 /* Sağ: Vakt-i Zuhr */
 .vakit-ar {
-  font-family: 'Scheherazade New', 'Amiri', serif;
-  font-size: clamp(12px, 4vw, 16px);
-  font-weight: 700;
-  direction: rtl;
-  color: var(--ink);
-  line-height: 1.1;
-  text-align: right;
+  font-family: 'Scheherazade New','Amiri',serif;
+  font-size: clamp(15px, 4.4vw, 19px);
+  font-weight: 700; direction: rtl; line-height: 1.25; color: var(--ink);
 }
 .vakit-tr {
   font-family: 'IM Fell English', serif;
-  font-size: clamp(6px, 1.8vw, 7.5px);
-  font-style: italic;
-  color: var(--ink2);
-  text-align: right;
-  line-height: 1.2;
+  font-size: clamp(8px, 2.2vw, 9.5px);
+  font-style: italic; line-height: 1.3; color: var(--ink2);
 }
 .vakit-saat {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(11px, 3.2vw, 14px);
-  font-weight: 700;
-  color: var(--ink);
-  text-align: right;
-  line-height: 1.3;
-  letter-spacing: .5px;
+  font-family: 'Amiri', serif;
+  font-size: clamp(14px, 4vw, 18px);
+  font-weight: 700; line-height: 1.2; color: var(--ink);
+  direction: ltr; unicode-bidi: isolate;
 }
 
 /* ═══════════════════════════════════════════
@@ -325,9 +302,9 @@ body {
 ═══════════════════════════════════════════ */
 .cyrillic-band {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr; /* 5 eşit sütun */
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
   align-items: center;
-  padding: clamp(4px,1.2vw,6px) clamp(10px,3.5vw,20px);
+  padding: clamp(6px,1.8vw,9px) clamp(12px,3.8vw,20px);
   border-bottom: 2px solid var(--line);
   background: var(--paper2);
 }
@@ -363,12 +340,14 @@ body {
 .two-col {
   display: grid;
   grid-template-columns: 1fr 2px 1fr;
-  min-height: clamp(160px, 40vw, 210px);
+  min-height: clamp(190px, 50vw, 250px);
 }
 .col-divider { background: var(--line); }
 .col {
-  padding: clamp(7px,2.5vw,10px) clamp(16px,5vw,22px);
   position: relative;
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: clamp(11px,3.2vw,15px) clamp(18px,5vw,24px) clamp(13px,3.6vw,17px);
+  min-width: 0;
 }
 
 /* Dikey yan yazılar */
@@ -418,80 +397,54 @@ body {
 /* Sütun içi elemanlar */
 .col-title {
   font-family: 'Cinzel', serif;
-  font-size: clamp(12px, 3.8vw, 18px);
-  font-weight: 900;
-  text-align: center;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 1px;
+  font-size: clamp(12px, 3.6vw, 17px);
+  font-weight: 900; letter-spacing: .14em; text-transform: uppercase;
+  text-align: center; display: block; margin-bottom: 2px;
 }
 .col-number {
   font-family: 'Amiri', serif;
-  font-size: clamp(55px, 18vw, 100px);
-  font-weight: 700;
-  text-align: center;
-  line-height: .85;
-  display: block;
+  font-size: clamp(58px, 18vw, 100px);
+  font-weight: 700; text-align: center; line-height: .9; display: block;
 }
 .col-day-name {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(10px, 3vw, 15px);
-  font-weight: 700;
-  text-align: center;
-  display: block;
-  margin-top: 2px;
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(12px, 3.6vw, 15px);
+  font-weight: 700; letter-spacing: .06em;
+  text-align: center; display: block; margin-top: 6px;
 }
 .col-saint {
   font-family: 'IM Fell English', serif;
-  font-size: clamp(8px, 2.5vw, 11px);
-  text-align: center;
-  display: block;
-  margin-top: 2px;
-  font-style: italic;
+  font-size: clamp(10px, 2.9vw, 12.5px);
+  font-style: italic; text-align: center; display: block; margin-top: 2px;
 }
 .col-info {
   font-family: 'IM Fell English', serif;
-  font-size: clamp(7.5px, 2.2vw, 9.5px);
-  line-height: 1.65;
-  margin-top: clamp(4px,1.5vw,6px);
+  font-size: clamp(9.5px, 2.7vw, 11px);
   color: var(--ink2);
+  display: flex; flex-direction: column; gap: 4px;
+  margin-top: clamp(8px,2.4vw,12px);
 }
-.col-info span { display: block; }
+.col-info span {
+  display: flex; align-items: baseline; gap: 4px;
+}
 
 /* Yunanca ek notlar */
 .greek-note {
   font-family: 'Noto Serif', serif;
-  font-size: clamp(8px, 2.4vw, 10px);
-  font-style: italic;
-  text-align: center;
-  line-height: 1.4;
-  margin-top: 2px;
-  color: var(--ink2);
+  font-size: clamp(8px, 2.3vw, 9.5px);
+  font-style: italic; text-align: center; color: var(--ink2);
+  margin-top: auto; padding-top: clamp(7px,2vw,10px);
 }
 .greek-feast {
   font-family: 'Noto Serif', serif;
-  font-size: clamp(9px, 2.8vw, 11px);
-  font-weight: 700;
-  text-align: center;
-  margin-top: 1px;
+  font-size: clamp(12px, 3.6vw, 15px);
+  font-weight: 700; letter-spacing: .04em;
+  text-align: center; margin-top: 6px;
 }
 .greek-martyr {
   font-family: 'Noto Serif', serif;
-  font-size: clamp(7px, 2.1vw, 9px);
-  font-style: italic;
-  text-align: center;
-  color: var(--ink2);
-}
-.vert-note {
-  display: block;
-  text-align: center;
-  font-size: clamp(6px, 1.8vw, 7.5px);
-  white-space: nowrap;
-  font-family: 'Noto Serif', serif;
-  color: var(--ink2);
-  font-style: italic;
-  margin-top: clamp(2px,1vw,4px);
+  font-size: clamp(9px, 2.6vw, 11px);
+  font-style: italic; text-align: center; color: var(--ink2); margin-top: 2px;
 }
 
 /* ═══════════════════════════════════════════
@@ -500,8 +453,9 @@ body {
 .armenian-row {
   border-top: 1.5px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding: clamp(4px,1.5vw,6px) clamp(10px,3vw,18px);
+  padding: clamp(7px,2.1vw,10px) clamp(12px,3.8vw,20px);
   background: var(--paper2);
+  display: flex; flex-direction: column; gap: 2px;
 }
 .arm-line1 {
   font-family: 'Noto Sans Armenian', sans-serif;
@@ -526,11 +480,9 @@ body {
 .hebrew-row {
   border-top: 1px solid var(--line);
   border-bottom: 2px solid var(--line);
-  padding: clamp(4px,1.5vw,6px) clamp(10px,3vw,18px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(10px,4vw,20px);
+  padding: clamp(7px,2.1vw,10px) clamp(12px,3.8vw,20px);
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(12px,4.5vw,22px);
   background: var(--paper);
 }
 .heb-num, .heb-month, .heb-year {
@@ -544,43 +496,68 @@ body {
    8. FOOTER
 ═══════════════════════════════════════════ */
 .footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: clamp(4px,1.5vw,6px) clamp(8px,3vw,14px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: clamp(9px,2.8vw,13px) clamp(12px,3.8vw,18px) clamp(12px,3.4vw,16px);
   background: var(--paper2);
-  gap: 4px;
+  gap: clamp(6px,2vw,12px);
 }
 .foot-num {
   font-family: 'Amiri', serif;
-  font-size: clamp(16px, 5vw, 22px);
-  font-weight: 700;
-  min-width: 28px;
-  line-height: 1;
+  font-size: clamp(19px, 5.6vw, 26px);
+  font-weight: 700; line-height: 1; min-width: 2ch; flex-shrink: 0;
 }
 .foot-center {
-  flex: 1;
-  text-align: center;
+  flex: 1; min-width: 0; text-align: center;
+  display: flex; flex-direction: column; gap: 4px;
 }
 .foot-day-line {
   font-family: 'Cinzel', serif;
-  font-size: clamp(6px, 1.8vw, 8px);
-  font-weight: 700;
-  letter-spacing: .8px;
-  display: block;
-  margin-bottom: 2px;
+  font-size: clamp(7px, 2vw, 9px);
+  font-weight: 700; letter-spacing: .08em; display: block;
 }
 .foot-firm {
   font-family: 'IM Fell English', serif;
-  font-size: clamp(6px, 1.8vw, 7.5px);
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: clamp(1px, .5vw, 2.4px);
-  text-transform: uppercase;
-  display: block;
-  color: var(--ink2);
-  opacity: .85;
+  font-size: clamp(6.5px, 1.9vw, 8px);
+  font-style: italic; text-transform: uppercase;
+  letter-spacing: clamp(.9px, .45vw, 2px);
+  color: var(--ink2); display: block; white-space: nowrap;
 }
+
+/* Büyük rakamların üstündeki küçük etiketler */
+.big-num-label {
+  position: absolute; top: clamp(6px,1.8vw,9px); left: 0; right: 0;
+  display: flex; align-items: baseline; justify-content: center;
+  gap: .6em;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(7px, 2vw, 9px);
+  font-weight: 700; letter-spacing: .26em;
+  color: var(--ink2); opacity: .8;
+}
+.big-num-label b {
+  font-family: 'Scheherazade New','Amiri',serif;
+  font-size: 1.9em; letter-spacing: 0; font-weight: 700; line-height: 1;
+}
+/* Güneş bilgisi satırları: etiket ..... değer */
+.vakit-saat .sep {
+  font-family: 'Noto Serif', serif; font-size: .7em; font-weight: 700;
+  margin: 0 .45em; opacity: .75; vertical-align: .15em;
+}
+.col-info .dots {
+  flex: 1; align-self: flex-end; margin-bottom: .25em;
+  border-bottom: 1px dotted rgba(13,13,13,.5);
+}
+.col-info i, .col-info u { font-style: normal; text-decoration: none; }
+.col-info b {
+  font-family: 'Noto Serif', serif; font-weight: 700; color: var(--ink);
+}
+/* Köşe süsleri */
+.corner {
+  position: absolute; width: 5px; height: 5px; z-index: 21;
+  background: var(--ink); opacity: .5; transform: rotate(45deg);
+  pointer-events: none;
+}
+.corner.tl { top: 3px; left: 3px; }  .corner.tr { top: 3px; right: 3px; }
+.corner.bl { bottom: 3px; left: 3px; } .corner.br { bottom: 3px; right: 3px; }
 </style>
 </head>
 
@@ -588,6 +565,7 @@ body {
 <div class="wrap">
 <div class="leaf">
   <div class="inner-border"></div>
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 
   <!-- Yaşlanma lekeleri -->
   <div class="stain" style="width:85px;height:65px;background:radial-gradient(ellipse,rgba(139,100,40,.07) 0%,transparent 70%);top:18%;left:-6px;transform:rotate(-15deg)"></div>
@@ -607,10 +585,15 @@ body {
 
     <!-- ORTA: Ay-Yıldız -->
     <div class="crescent-box">
-      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="23" cy="30" r="18" fill="var(--ink)"/>
-        <circle cx="31" cy="24" r="15" fill="var(--paper)"/>
-        <polygon points="46,10 48.5,18 57,18 50.5,23 53,31 46,26 39,31 41.5,23 35,18 43.5,18" fill="var(--ink)"/>
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor">
+        <defs>
+          <mask id="moonCut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+            <rect width="64" height="64" fill="#fff"/>
+            <circle cx="36" cy="32" r="17" fill="#000"/>
+          </mask>
+        </defs>
+        <circle cx="28" cy="32" r="21" mask="url(#moonCut)"/>
+        <polygon points="46.80,23.00 48.97,29.01 55.36,29.22 50.32,33.14 52.09,39.28 46.80,35.70 41.51,39.28 43.28,33.14 38.24,29.22 44.63,29.01"/>
       </svg>
     </div>
 
@@ -627,9 +610,9 @@ body {
   <!-- 2. DEV RAKAMLAR ─────────────────────────────── -->
   <div class="hr hr--thick"></div>
   <div class="big-numbers">
-    <div class="big-num"><span id="rumi-day"></span></div>
+    <div class="big-num"><div class="big-num-label"><b>رومي</b>RUMİ</div><span class="num" id="rumi-day"></span></div>
     <div class="big-num-divider"></div>
-    <div class="big-num"><span id="hijri-day-num"></span></div>
+    <div class="big-num"><div class="big-num-label"><b>هجري</b>HİCRİ</div><span class="num" id="hijri-day-num"></span></div>
   </div>
   <div class="hr hr--thick"></div>
 
@@ -670,10 +653,14 @@ body {
       <div class="rotated-left"><span id="rot-left"></span></div>
       <span class="col-title"   id="greek-month-name"></span>
       <span class="col-number"  id="julian-day-num"></span>
-      <div class="greek-note"   id="greek-note"></div>
       <div class="greek-feast"  id="greek-feast"></div>
       <div class="greek-martyr" id="greek-martyr"></div>
-      <span class="vert-note"   id="vert-note"></span>
+      <div class="col-info">
+        <span><i>Ανατολή</i><u class="dots"></u><b id="gr-sunrise"></b></span>
+        <span><i>Δύση</i><u class="dots"></u><b id="gr-sunset"></b></span>
+        <span><i>Μεσημβρία</i><u class="dots"></u><b id="gr-noon"></b></span>
+      </div>
+      <div class="greek-note"   id="greek-note"></div>
     </div>
 
     <div class="col-divider"></div>
@@ -686,10 +673,11 @@ body {
       <span class="col-day-name" id="fr-day-name"></span>
       <span class="col-saint"    id="fr-saint"></span>
       <div class="col-info">
-        <span>Lever du Soleil: <b id="sunrise"></b></span>
-        <span>Coucher &nbsp;&nbsp;&nbsp;&nbsp; » <b id="sunset"></b></span>
-        <span>12 h. à la Turque: <b id="noon"></b></span>
+        <span><i>Lever du Soleil</i><u class="dots"></u><b id="sunrise"></b></span>
+        <span><i>Coucher</i><u class="dots"></u><b id="sunset"></b></span>
+        <span><i>12 h. à la Turque</i><u class="dots"></u><b id="noon"></b></span>
       </div>
+      <div class="greek-note fr-note" id="fr-note"></div>
     </div>
   </div>
 
@@ -734,15 +722,28 @@ function toE(n) {
 
 // ═══════════════════════════════════════════════
 // HİCRİ TARİH
-// Intl islamic astronomikal hesap, Suudi Ümmü'l-Kurâ'dan
-// genellikle 1 gün geri kalır → +1 gün offset uygula
+// 1) Tarayıcının Ümmü'l-Kurâ takvimi (resmi takvime en yakın)
+// 2) Desteklenmezse tablolu (Kuveyt) algoritma — yedek
 // ═══════════════════════════════════════════════
-function hijriParts(date) {
-  // Tamamen bağımsız algoritma — Intl kullanmaz
-  // Kuwaiti algoritması, offset yok
-  const JD = Math.floor(date.getTime() / 86400000) + 2440588;
+const HIJRI_MONTHS_AR = [
+  'محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة',
+  'رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'
+];
 
-  // JD → Hicri (Kuwaiti algoritması)
+function hijriNumeric(date) {
+  try {
+    const f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',
+                                      { day:'numeric', month:'numeric', year:'numeric' });
+    if (f.resolvedOptions().calendar === 'islamic-umalqura') {
+      const p = f.formatToParts(date);
+      const g = k => parseInt(p.find(x => x.type === k).value, 10);
+      const r = { d: g('day'), m: g('month'), y: g('year') };
+      if (r.d && r.m && r.y) return r;
+    }
+  } catch (e) { /* yedeğe geç */ }
+
+  // Yedek: Julian Day → Hicri (tablolu)
+  const JD = Math.floor(date.getTime() / 86400000) + 2440588;
   const l  = JD - 1948440 + 10632;
   const n  = Math.floor((l - 1) / 10631);
   const l2 = l - 10631 * n + 354;
@@ -750,22 +751,13 @@ function hijriParts(date) {
            + Math.floor(l2 / 5670) * Math.floor((43 * l2) / 15238);
   const l3 = l2 - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50)
            - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
-  const hMonth = Math.floor((24 * l3) / 709);
-  const hDay   = l3 - Math.floor((709 * hMonth) / 24);
-  const hYear  = 30 * n + j - 30;
+  const m  = Math.floor((24 * l3) / 709);
+  return { d: l3 - Math.floor((709 * m) / 24), m: m, y: 30 * n + j - 30 };
+}
 
-  const MONTHS_AR = [
-    'مُحَرَّم','صَفَر','رَبِيع الأَوَّل','رَبِيع الثَّانِي',
-    'جُمَادَى الأُولَى','جُمَادَى الآخِرَة','رَجَب','شَعْبَان',
-    'رَمَضَان','شَوَّال','ذو القعدة','ذو الحجة'
-  ];
-
-  return {
-    yNum: hYear,
-    y:    toE(hYear),
-    m:    MONTHS_AR[hMonth - 1] || 'ذو القعدة',
-    d:    toE(hDay),
-  };
+function hijriParts(date) {
+  const h = hijriNumeric(date);
+  return { yNum: h.y, y: toE(h.y), m: HIJRI_MONTHS_AR[h.m - 1], d: toE(h.d) };
 }
 
 // ═══════════════════════════════════════════════
@@ -805,7 +797,9 @@ function rumiDate(date) {
 // ═══════════════════════════════════════════════
 // HALK TAKVİMİ — Ruz-ı Hızır / Ruz-ı Kasım
 // ═══════════════════════════════════════════════
-function halkTakvimi(date) {
+function halkTakvimi(dateIn) {
+  // Saat bilgisini at: 7 Kasım öğlen, 7 Kasım gece yarısından 'sonra' sayılıp Hızır'dan çıkıyordu
+  const date      = new Date(dateIn.getFullYear(), dateIn.getMonth(), dateIn.getDate());
   const y         = date.getFullYear();
   const hizirBas  = new Date(y, 4,  6);
   const hizirBit  = new Date(y, 10, 7);
@@ -863,7 +857,7 @@ function sunTimes(date) {
                - 1.25*0.01671*0.01671*Math.sin(2*M)) * 4 * 180 / Math.PI;
   const noon = 12 - LNG/15 - EqT/60 + 3;
   const fmt  = h => { const t = Math.round(h*60); return `${Math.floor(t/60)%24}.${String(t%60).padStart(2,'0')}`; };
-  return { rise: fmt(noon - H/15), set: fmt(noon + H/15) };
+  return { rise: fmt(noon - H/15), set: fmt(noon + H/15), setMin: Math.round((noon + H/15) * 60) };
 }
 
 // ═══════════════════════════════════════════════
@@ -871,72 +865,43 @@ function sunTimes(date) {
 // ═══════════════════════════════════════════════
 // ═══════════════════════════════════════════════
 // CELALİ / HİCRİ ŞEMSİ (İran Güneş Takvimi)
-// Algoritmik dönüşüm — Birashk yöntemi
 // ═══════════════════════════════════════════════
-function celaliTakvimi(date) {
-  const y = date.getFullYear();
-  const m = date.getMonth() + 1;
-  const d = date.getDate();
-
-  // Gregoryen → Julian Day
-  const a  = Math.floor((14 - m) / 12);
-  const Y  = y + 4800 - a;
-  const M  = m + 12 * a - 3;
-  const JD = d + Math.floor((153 * M + 2) / 5) + 365 * Y
-           + Math.floor(Y / 4) - Math.floor(Y / 100)
-           + Math.floor(Y / 400) - 32045;
-
-  // JD → Celali (Jalali / Hicri Şemsi)
-  const JDC = JD - 1948320;       // Celali epoch farkı (1 Farvardin 475 HŞ)
-  const n475 = Math.floor((JDC - 1) / 1029983) + (JDC % 1029983 !== 0 ? 0 : -1);
-  const drem = JDC - n475 * 1029983;
-  let ycyc;
-  if (drem === 1029983) {
-    ycyc = 2820;
-  } else {
-    const aux1 = Math.floor(drem / 366);
-    const aux2 = drem % 366;
-    ycyc = Math.floor((2134 * aux1 + 2816 * aux2 + 2815) / 1028522) + aux1 + 1;
-  }
-  const jYear = ycyc + 2820 * n475 + 474;
-
-  // Yıl içindeki gün
-  const jYearStart = JD - celaliJD(jYear, 1, 1) + 1;
-  // Ay ve gün
-  let jMonth, jDay;
-  if (jYearStart <= 186) {
-    jMonth = Math.ceil(jYearStart / 31);
-    jDay   = jYearStart - (jMonth - 1) * 31;
-  } else {
-    const rem = jYearStart - 186;
-    jMonth = Math.ceil(rem / 30) + 6;
-    jDay   = rem - (jMonth - 7) * 30;
-  }
-
-  const MONTHS_FA = [
-    'فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور',
-    'مهر','آبان','آذر','دی','بهمن','اسفند'
-  ];
-
-  return {
-    day:   jDay,
-    month: MONTHS_FA[jMonth - 1] || '',
-    year:  jYear,
-    dayE:  toE(jDay),
-    yearE: toE(jYear),
-  };
+function div(a,b){return ~~(a/b);} function mod(a,b){return a-~~(a/b)*b;}
+function jalCal(jy, withoutLeap){
+  const br=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+  const bl=br.length; const gy=jy+621; let leapJ=-14, jp=br[0], jm, jump, n, i;
+  for(i=1;i<bl;i++){ jm=br[i]; jump=jm-jp; if(jy<jm) break;
+    leapJ+=div(jump,33)*8+div(mod(jump,33),4); jp=jm; }
+  n=jy-jp; leapJ+=div(n,33)*8+div(mod(n,33)+3,4);
+  if(mod(jump,33)===4 && jump-n===4) leapJ+=1;
+  const leapG=div(gy,4)-div((div(gy,100)+1)*3,4)-150;
+  const march=20+leapJ-leapG;
+  if(withoutLeap) return {gy,march};
+  if(jump-n<6) n=n-jump+div(jump+4,33)*33;
+  let leap=mod(mod(n+1,33)-1,4); if(leap===-1) leap=4;
+  return {leap,gy,march};
+}
+function g2d(gy,gm,gd){
+  let d=div((gy+div(gm-8,6)+100100)*1461,4)+div(153*mod(gm+9,12)+2,5)+gd-34840408;
+  d=d-div(div(gy+100100+div(gm-8,6),100)*3,4)+752; return d;
+}
+function toJalaali(gy,gm,gd){
+  const jdn=g2d(gy,gm,gd); let jy=gy-621; const r=jalCal(jy,false);
+  const jdn1f=g2d(gy,3,r.march); let k=jdn-jdn1f, jm, jd;
+  if(k>=0){ if(k<=185){ return {jy,jm:1+div(k,31),jd:mod(k,31)+1}; } k-=186; }
+  else { jy-=1; k+=179; if(r.leap===1) k+=1; }
+  return {jy,jm:7+div(k,30),jd:mod(k,30)+1};
 }
 
-// Celali tarihini JD'ye çevir (iç yardımcı)
-function celaliJD(y, m, d) {
-  const epbase = y - (y >= 0 ? 474 : 473);
-  const epyear = 474 + ((epbase % 2820) + 2820) % 2820;
-  return d
-    + (m <= 7 ? (m - 1) * 31 : (m - 1) * 30 + 6)
-    + Math.floor((epyear * 682 - 110) / 2816)
-    + (epyear - 1) * 365
-    + Math.floor(epbase / 2820) * 1029983
-    + 1948319;
+
+// Farsça rakamlar (۰۱۲۳۴۵۶۷۸۹) — Arapça rakamlardan 4-5-6 farklıdır
+function toP(n) { return String(n).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+
+function celaliTakvimi(date) {
+  const r = toJalaali(date.getFullYear(), date.getMonth() + 1, date.getDate());
+  const MONTHS_FA = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور',
+                     'مهر','آبان','آذر','دی','بهمن','اسفند'];
+  return { dayE: toP(r.jd), month: MONTHS_FA[r.jm - 1], yearE: toP(r.jy) };
 }
 
 const DAYS = {
@@ -1003,7 +968,7 @@ function fill() {
   const og = ogleVakti(now);
   $('vakit-ar').textContent   = '\u0648\u0642\u062a \u0638\u0647\u0631';
   $('vakit-tr').textContent   = 'Vakt-i Zuhr \u00b7 \u0130st.';
-  $('vakit-saat').textContent = toE(og.hh) + ' \u00b7 ' + toE(String(og.mm).padStart(2,'0'));
+  $('vakit-saat').innerHTML   = toE(og.hh) + '<span class="sep">\u00b7</span>' + toE(String(og.mm).padStart(2,'0'));
 
   // ── BULGARCA ──
   $('cyr-num-l').textContent   = d;
@@ -1015,23 +980,28 @@ function fill() {
   // ── YUNANCA (Jülyen) ──
   $('greek-month-name').textContent = MONTHS_EL[julMon];
   $('julian-day-num').textContent   = julDay;
-  $('greek-note').textContent       = '\u02bch \u039a\u03c5\u03c1\u03b9\u03b1\u03ba\u03ae \u03c4\u03bf\u1fe6';
+  $('greek-note').textContent       = '\u0399\u03bf\u03c5\u03bb\u03b9\u03b1\u03bd\u03cc \u03b7\u03bc\u03b5\u03c1\u03bf\u03bb\u03cc\u03b3\u03b9\u03bf';
   $('greek-feast').textContent      = DAYS.el[dow];
   $('greek-martyr').textContent     = MONTHS_ELG[julMon] + ' ' + y;
-  $('rot-left').textContent         = 'M\u03b5\u03c3. \u03a4\u03bf\u03c5\u03c1\u03ba\u03b9\u03c4 ' + julDay + '.' + (julMon+1);
-  $('vert-note').textContent        = '\u0395\u03a4\u03a9.Tit \u03ba\u03c4\u03c7. ' + julDay;
 
   // ── FRANSIZCA (Miladi) ──
   $('fr-month-name').textContent = MONTHS_FR[m].toUpperCase();
   $('fr-day-num').textContent    = d;
   $('fr-day-name').textContent   = DAYS.fr[dow];
   $('fr-saint').textContent      = SAINTS_FR[(d - 1) % SAINTS_FR.length];
-  $('rot-right').textContent     = 'Midi \xe0 la Turq. ' + d + '.' + (m+1);
-
   const sun = sunTimes(now);
   $('sunrise').textContent = sun.rise;
   $('sunset').textContent  = sun.set;
-  $('noon').textContent    = og.hh + '.' + String(og.mm).padStart(2,'0');
+  // Alaturka saat: gün batımı = 12.00. Avrupa saatiyle öğlen, Türk saatiyle kaçtır?
+  const turkMidi = (((720 - sun.setMin) % 720) + 720) % 720;
+  const tm = Math.floor(turkMidi / 60) + '.' + String(turkMidi % 60).padStart(2, '0');
+  $('rot-right').textContent = 'Midi \xe0 la Turq. ' + tm;
+  $('rot-left').textContent  = '\u039c\u03b5\u03c3. \u03a4\u03bf\u03c5\u03c1\u03ba\u03b9\u03c3\u03c4 ' + tm;
+  $('noon').textContent      = sun.set;
+  $('gr-sunrise').textContent = sun.rise;
+  $('gr-sunset').textContent  = sun.set;
+  $('gr-noon').textContent    = og.hh + '.' + String(og.mm).padStart(2, '0');
+  $('fr-note').textContent    = 'Calendrier gr\xe9gorien';   // Türk saatiyle 12.00 = gün batımı
 
   // ── ERMENİCE ──
   $('armenian-line1').textContent = ARM_MONTHS[m].toUpperCase() + ' \u2013 ' + ARM_DAYS[dow];
@@ -1043,9 +1013,8 @@ function fill() {
   $('heb-year').textContent  = heb.y;
 
   // ── FOOTER ──
-  const startOfYear = new Date(y, 0, 1);
-  const dayOfYear   = Math.round((now - startOfYear) / 864e5) + 1;
-  const daysLeft    = Math.round((new Date(y, 11, 31) - now) / 864e5);
+  const dayOfYear = Math.round((Date.UTC(y, m, d) - Date.UTC(y, 0, 1)) / 864e5) + 1;
+  const daysLeft  = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, m, d)) / 864e5);
   $('foot-num-l').textContent      = dayOfYear;
   $('foot-num-r').textContent      = daysLeft;
   $('foot-day-of-year').textContent = dayOfYear + '. G\xfcn';
