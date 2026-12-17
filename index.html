@@ -7,8 +7,23 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
+<script>
+/* Tema: kayıtlı tercih → yoksa sistem tercihi */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('zellich-theme'); } catch (e) {}
+  if (t !== 'dark' && t !== 'light') {
+    t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+  var ar = null, lat = null;
+  try { ar = localStorage.getItem('zellich-ar'); lat = localStorage.getItem('zellich-latin'); } catch (e) {}
+  document.documentElement.setAttribute('data-ar',    ar  === 'matbaa' ? 'matbaa' : 'rika');
+  document.documentElement.setAttribute('data-latin', lat === 'arial'  ? 'arial'  : 'serif');
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700;900&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Armenian&family=Noto+Sans+Hebrew&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700;900&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Armenian&family=Noto+Sans+Hebrew&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&family=Aref+Ruqaa:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 /* ═══════════════════════════════════════════
@@ -17,31 +32,79 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --paper:        #f0e8d0;
-  --paper2:       #e8dfc4;
-  --ink:          #0d0d0d;
-  --ink2:         #3a2e1a;
-  --line:         #0d0d0d;
-  --gold:         #7a6030;
-
-  /* ölçek değişkeni — JS ile güncellenir */
-  --s: 1;
+  --paper: #f0e8d0;
+  --paper2: #e8dfc4;
+  --ink: #0d0d0d;
+  --ink2: #3a2e1a;
+  --line: #0d0d0d;
+  --gold: #7a6030;
+  --ink-rgb: 13,13,13;
+  --ink2-rgb: 58,46,26;
+  --glow: 139,110,60;
+  --leaf-hi: #f8f0d8;
+  --leaf-mid: #f0e8d0;
+  --leaf-lo: #e8dfc4;
+  --row-top: #ede4ca;
+  --leaf-border: #9a8a70;
+  --body-bg: #3a3028;
+  --body-g1: #2a2018;
+  --body-g2: #1e1810;
+  --accent: #b3412e;
+  color-scheme: light;
 }
+:root[data-theme="dark"] {
+  --paper: #262119;
+  --paper2: #1f1b15;
+  --ink: #efe4c9;
+  --ink2: #c5b58d;
+  --line: #cdbf9b;
+  --gold: #c9a45a;
+  --ink-rgb: 239,228,201;
+  --ink2-rgb: 197,181,141;
+  --glow: 201,164,90;
+  --leaf-hi: #2d271e;
+  --leaf-mid: #262119;
+  --leaf-lo: #1e1a14;
+  --row-top: #2c261d;
+  --leaf-border: #5c5035;
+  --body-bg: #0f0d0a;
+  --body-g1: #1a1510;
+  --body-g2: #0a0806;
+  --accent: #e07a5f;
+  color-scheme: dark;
+}
+
+/* Yazı tipi seçenekleri (menüden değişir) */
+:root {
+  --ar-text:   'Aref Ruqaa','Scheherazade New','Amiri',serif;   /* Rika */
+  --f-display: 'Cinzel', serif;
+  --f-body:    'IM Fell English', serif;
+  --f-text:    'Noto Serif', serif;
+  --f-num:     'Amiri', serif;
+}
+:root[data-ar="matbaa"] { --ar-text: 'Amiri','Scheherazade New',serif; }                  /* Matbaa (basılı nesih) */
+:root[data-latin="arial"] {
+  --f-display: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --f-body:    Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --f-text:    Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --f-num:     Arial, 'Helvetica Neue', Helvetica, sans-serif;
+}
+
 
 /* ═══════════════════════════════════════════
    BODY & ARKA PLAN
 ═══════════════════════════════════════════ */
 body {
   min-height: 100vh;
-  background: #3a3028;
+  background: var(--body-bg);
   background-image:
-    radial-gradient(ellipse 80% 60% at 30% 40%, #2a2018 0%, transparent 70%),
-    radial-gradient(ellipse 60% 80% at 80% 70%, #1e1810 0%, transparent 60%);
+    radial-gradient(ellipse 80% 60% at 30% 40%, var(--body-g1) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 80% 70%, var(--body-g2) 0%, transparent 60%);
   display: flex;
   align-items: flex-start;
   justify-content: center;
   padding: clamp(12px, 4vw, 40px) clamp(8px, 3vw, 20px);
-  font-family: 'IM Fell English', serif;
+  font-family: var(--f-body);
 }
 
 /* ═══════════════════════════════════════════
@@ -75,12 +138,12 @@ body {
   background-color: var(--paper);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend in='SourceGraphic' mode='multiply'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"),
-    linear-gradient(170deg, #f8f0d8 0%, #f0e8d0 50%, #e8dfc4 100%);
-  border: 1.5px solid #9a8a70;
+    linear-gradient(170deg, var(--leaf-hi) 0%, var(--leaf-mid) 50%, var(--leaf-lo) 100%);
+  border: 1.5px solid var(--leaf-border);
   color: var(--ink);
   overflow: hidden;
   box-shadow:
-    inset 0 0 20px rgba(139,110,60,.13),
+    inset 0 0 20px rgba(var(--glow),.13),
     inset 0 0  5px rgba(0,0,0,.06);
 }
 
@@ -88,7 +151,7 @@ body {
 .leaf > .inner-border {
   position: absolute;
   inset: 5px;
-  border: 1px solid rgba(13,13,13,.18);
+  border: 1px solid rgba(var(--ink-rgb),.18);
   pointer-events: none;
   z-index: 20;
 }
@@ -104,7 +167,7 @@ body {
 /* yatay ayraç çizgiler */
 .hr         { border: none; border-top: 1.5px solid var(--line); }
 .hr--thick  { border-top-width: 2.5px; }
-.hr--thin   { border-top-width: .75px; border-color: rgba(13,13,13,.3); }
+.hr--thin   { border-top-width: .75px; border-color: rgba(var(--ink-rgb),.3); }
 
 /* ═══════════════════════════════════════════
    1. ÜST — Yıllar & Ay-Yıldız
@@ -114,7 +177,7 @@ body {
   grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
   align-items: center;
   column-gap: clamp(4px, 2vw, 12px);
-  padding: clamp(12px,3.4vw,18px) clamp(14px,4.4vw,22px) clamp(9px,2.8vw,13px);
+  padding: clamp(12px,3.4vw,18px) clamp(14px,4.4vw,22px) clamp(15px,4.4vw,21px);
 }
 
 /* Sol blok: Rumi yıl + ay üst üste, sola yasla */
@@ -130,7 +193,7 @@ body {
 }
 /* Her iki yıl bloğu: ay-yıldıza yakın, kendi köşesine yaslanmış */
 .year-rumi {
-  font-family: 'Scheherazade New','Amiri',serif;
+  font-family: 'Amiri', serif;
   font-size: clamp(26px, 8vw, 36px);
   font-weight: 700;
   line-height: 1.05;
@@ -139,7 +202,7 @@ body {
   direction: ltr;
 }
 .year-hijri {
-  font-family: 'Scheherazade New','Amiri',serif;
+  font-family: 'Amiri', serif;
   font-size: clamp(26px, 8vw, 36px);
   font-weight: 700;
   line-height: 1.05;
@@ -151,11 +214,11 @@ body {
 .year-suffix {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 1.7em; height: 1.7em; padding: 0 .35em;
-  font-family: 'Scheherazade New','Amiri',serif;
+  font-family: var(--ar-text);
   font-size: clamp(11px, 3.2vw, 15px);
   font-weight: 700; line-height: 1;
   color: var(--ink2);
-  border: 1px solid rgba(58,46,26,.55);
+  border: 1px solid rgba(var(--ink2-rgb),.55);
   border-radius: 999px;
   flex-shrink: 0;
 }
@@ -172,7 +235,7 @@ body {
 
 /* top-months kaldırıldı — yıl+ay blokları top-header içinde */
 .month-rumi {
-  font-family: 'Amiri', serif;
+  font-family: var(--ar-text);
   font-size: clamp(18px, 5.6vw, 25px);
   font-weight: 700;
   line-height: 1.2;
@@ -180,7 +243,7 @@ body {
   direction: ltr;
 }
 .month-hijri {
-  font-family: 'Amiri', serif;
+  font-family: var(--ar-text);
   font-size: clamp(18px, 5.6vw, 25px);
   font-weight: 700;
   line-height: 1.2;
@@ -224,7 +287,7 @@ body {
   gap: clamp(6px, 2vw, 12px);
   padding: clamp(9px,2.8vw,13px) clamp(12px,3.8vw,18px);
   border-bottom: 1.5px solid var(--line);
-  background: linear-gradient(to bottom, #ede4ca, var(--paper));
+  background: linear-gradient(to bottom, var(--row-top), var(--paper));
 }
 
 /* Sol: Halk takvimi */
@@ -240,17 +303,17 @@ body {
 }
 
 .halk-ar {
-  font-family: 'Scheherazade New','Amiri',serif;
+  font-family: var(--ar-text);
   font-size: clamp(15px, 4.4vw, 19px);
   font-weight: 700; direction: rtl; line-height: 1.25; color: var(--ink);
 }
 .halk-tr {
-  font-family: 'IM Fell English', serif;
+  font-family: var(--f-body);
   font-size: clamp(8px, 2.2vw, 9.5px);
   font-style: italic; line-height: 1.3; color: var(--ink2);
 }
 .halk-gun {
-  font-family: 'IM Fell English', serif;
+  font-family: var(--f-body);
   font-size: clamp(9.5px, 2.7vw, 11.5px);
   line-height: 1.3; color: var(--ink);
 }
@@ -262,7 +325,7 @@ body {
 
 /* "12 Mayıs  Salı" — büyük, belirgin */
 .ott-miladi {
-  font-family: 'Cinzel', serif;
+  font-family: var(--f-display);
   font-size: clamp(14px, 4.3vw, 19px);
   font-weight: 700; display: block;
   line-height: 1.25; letter-spacing: .05em;
@@ -271,22 +334,22 @@ body {
 
 /* Celali / Hicri Şemsi — Farsça, altında */
 .ott-celali {
-  font-family: 'Scheherazade New','Amiri',serif;
+  font-family: var(--ar-text);
   font-size: clamp(12px, 3.6vw, 16px);
   font-weight: 700; direction: rtl;
   display: inline-block; line-height: 1.3; color: var(--ink2);
   margin-top: 5px; padding-top: 4px;
-  border-top: 1px solid rgba(13,13,13,.28);
+  border-top: 1px solid rgba(var(--ink-rgb),.28);
 }
 
 /* Sağ: Vakt-i Zuhr */
 .vakit-ar {
-  font-family: 'Scheherazade New','Amiri',serif;
+  font-family: var(--ar-text);
   font-size: clamp(15px, 4.4vw, 19px);
   font-weight: 700; direction: rtl; line-height: 1.25; color: var(--ink);
 }
 .vakit-tr {
-  font-family: 'IM Fell English', serif;
+  font-family: var(--f-body);
   font-size: clamp(8px, 2.2vw, 9.5px);
   font-style: italic; line-height: 1.3; color: var(--ink2);
 }
@@ -310,7 +373,7 @@ body {
 }
 /* köşe rakamlar */
 .cyr-num {
-  font-family: 'Cinzel', serif;
+  font-family: var(--f-display);
   font-size: clamp(12px, 3.8vw, 18px);
   font-weight: 700;
   text-align: center;
@@ -319,7 +382,7 @@ body {
 .cyr-num:last-child  { text-align: right; }
 /* ay adı ve gün adı — ikinci ve dördüncü sütun */
 .cyr-text {
-  font-family: 'Noto Serif', serif;
+  font-family: var(--f-text);
   font-size: clamp(11px, 3.3vw, 14px);
   font-weight: 700;
   text-align: center;
@@ -327,7 +390,7 @@ body {
 }
 /* YIL — tam orta (3. sütun) */
 .cyr-year {
-  font-family: 'Cinzel', serif;
+  font-family: var(--f-display);
   font-size: clamp(14px, 4.5vw, 21px);
   font-weight: 900;
   letter-spacing: .8px;
@@ -369,7 +432,7 @@ body {
   opacity: .8;
   transform: rotate(-90deg);
   transform-origin: center center;
-  font-family: 'IM Fell English', serif;
+  font-family: var(--f-body);
   letter-spacing: .3px;
 }
 .rotated-right {
@@ -390,35 +453,35 @@ body {
   opacity: .8;
   transform: rotate(90deg);
   transform-origin: center center;
-  font-family: 'IM Fell English', serif;
+  font-family: var(--f-body);
   letter-spacing: .3px;
 }
 
 /* Sütun içi elemanlar */
 .col-title {
-  font-family: 'Cinzel', serif;
+  font-family: var(--f-display);
   font-size: clamp(12px, 3.6vw, 17px);
   font-weight: 900; letter-spacing: .14em; text-transform: uppercase;
   text-align: center; display: block; margin-bottom: 2px;
 }
 .col-number {
-  font-family: 'Amiri', serif;
+  font-family: var(--f-num);
   font-size: clamp(58px, 18vw, 100px);
   font-weight: 700; text-align: center; line-height: .9; display: block;
 }
 .col-day-name {
-  font-family: 'Noto Serif', serif;
+  font-family: var(--f-text);
   font-size: clamp(12px, 3.6vw, 15px);
   font-weight: 700; letter-spacing: .06em;
   text-align: center; display: block; margin-top: 6px;
 }
 .col-saint {
-  font-family: 'IM Fell English', serif;
+  font-family: var(--f-body);
   font-size: clamp(10px, 2.9vw, 12.5px);
   font-style: italic; text-align: center; display: block; margin-top: 2px;
 }
 .col-info {
-  font-family: 'IM Fell English', serif;
+  font-family: var(--f-body);
   font-size: clamp(9.5px, 2.7vw, 11px);
   color: var(--ink2);
   display: flex; flex-direction: column; gap: 4px;
@@ -430,19 +493,19 @@ body {
 
 /* Yunanca ek notlar */
 .greek-note {
-  font-family: 'Noto Serif', serif;
+  font-family: var(--f-text);
   font-size: clamp(8px, 2.3vw, 9.5px);
   font-style: italic; text-align: center; color: var(--ink2);
   margin-top: auto; padding-top: clamp(7px,2vw,10px);
 }
 .greek-feast {
-  font-family: 'Noto Serif', serif;
+  font-family: var(--f-text);
   font-size: clamp(12px, 3.6vw, 15px);
   font-weight: 700; letter-spacing: .04em;
   text-align: center; margin-top: 6px;
 }
 .greek-martyr {
-  font-family: 'Noto Serif', serif;
+  font-family: var(--f-text);
   font-size: clamp(9px, 2.6vw, 11px);
   font-style: italic; text-align: center; color: var(--ink2); margin-top: 2px;
 }
@@ -502,7 +565,7 @@ body {
   gap: clamp(6px,2vw,12px);
 }
 .foot-num {
-  font-family: 'Amiri', serif;
+  font-family: var(--f-num);
   font-size: clamp(19px, 5.6vw, 26px);
   font-weight: 700; line-height: 1; min-width: 2ch; flex-shrink: 0;
 }
@@ -511,12 +574,12 @@ body {
   display: flex; flex-direction: column; gap: 4px;
 }
 .foot-day-line {
-  font-family: 'Cinzel', serif;
+  font-family: var(--f-display);
   font-size: clamp(7px, 2vw, 9px);
   font-weight: 700; letter-spacing: .08em; display: block;
 }
 .foot-firm {
-  font-family: 'IM Fell English', serif;
+  font-family: var(--f-body);
   font-size: clamp(6.5px, 1.9vw, 8px);
   font-style: italic; text-transform: uppercase;
   letter-spacing: clamp(.9px, .45vw, 2px);
@@ -528,27 +591,27 @@ body {
   position: absolute; top: clamp(6px,1.8vw,9px); left: 0; right: 0;
   display: flex; align-items: baseline; justify-content: center;
   gap: .6em;
-  font-family: 'Cinzel', serif;
+  font-family: var(--f-display);
   font-size: clamp(7px, 2vw, 9px);
   font-weight: 700; letter-spacing: .26em;
   color: var(--ink2); opacity: .8;
 }
 .big-num-label b {
-  font-family: 'Scheherazade New','Amiri',serif;
+  font-family: var(--ar-text);
   font-size: 1.9em; letter-spacing: 0; font-weight: 700; line-height: 1;
 }
 /* Güneş bilgisi satırları: etiket ..... değer */
 .vakit-saat .sep {
-  font-family: 'Noto Serif', serif; font-size: .7em; font-weight: 700;
+  font-family: var(--f-text); font-size: .7em; font-weight: 700;
   margin: 0 .45em; opacity: .75; vertical-align: .15em;
 }
 .col-info .dots {
   flex: 1; align-self: flex-end; margin-bottom: .25em;
-  border-bottom: 1px dotted rgba(13,13,13,.5);
+  border-bottom: 1px dotted rgba(var(--ink-rgb),.5);
 }
 .col-info i, .col-info u { font-style: normal; text-decoration: none; }
 .col-info b {
-  font-family: 'Noto Serif', serif; font-weight: 700; color: var(--ink);
+  font-family: var(--f-text); font-weight: 700; color: var(--ink);
 }
 /* Köşe süsleri */
 .corner {
@@ -558,6 +621,188 @@ body {
 }
 .corner.tl { top: 3px; left: 3px; }  .corner.tr { top: 3px; right: 3px; }
 .corner.bl { bottom: 3px; left: 3px; } .corner.br { bottom: 3px; right: 3px; }
+
+/* ═══════════════════════════════════════════
+   ARAÇ ÇUBUĞU — menü + açık/koyu mod
+═══════════════════════════════════════════ */
+.dock-anchor { position: relative; height: 0; z-index: 30; }
+.dock {
+  position: absolute; left: 50%; top: -1.25px;
+  transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 2px; padding: 3px;
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), .55);
+  border-radius: 999px;
+  box-shadow: 0 1px 0 rgba(var(--ink-rgb), .08), 0 8px 16px -8px rgba(0,0,0,.5);
+}
+.dock-sep { width: 1px; height: 16px; background: rgba(var(--ink-rgb), .28); }
+.dock-btn {
+  position: relative;
+  appearance: none; border: 0; background: transparent; color: var(--ink);
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background .2s ease, transform .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dock-btn:hover { background: rgba(var(--ink-rgb), .1); }
+.dock-btn:active { transform: scale(.92); }
+.dock-btn:focus-visible, .menu-panel button:focus-visible, .menu-field input:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 1px;
+}
+.dock-btn svg {
+  width: 20px; height: 20px; display: block;
+  fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+/* Menü simgesi: uzun-kısa iki çizgi → açılınca çarpı */
+.menu-btn .i-menu, .menu-btn .i-close {
+  transform-box: fill-box; transform-origin: center;
+  transition: opacity .2s ease, transform .3s cubic-bezier(.3,1.3,.5,1);
+}
+.menu-btn .i-close { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.menu-btn[aria-expanded="true"] .i-menu  { opacity: 0; transform: rotate(90deg) scale(.6); }
+.menu-btn[aria-expanded="true"] .i-close { opacity: 1; transform: none; }
+/* Başka bir güne bakılıyorsa küçük nokta */
+.menu-btn.shifted::after {
+  content: ''; position: absolute; top: 5px; right: 5px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 1.5px var(--paper);
+}
+/* Tema simgesi: hedef modun simgesi görünür */
+.theme-btn .ico-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .ico-moon { display: none; }
+:root[data-theme="dark"] .theme-btn .ico-sun  { display: inline; }
+.theme-btn svg { transition: transform .55s cubic-bezier(.3,1.4,.5,1); }
+.theme-btn.spin svg { transform: rotate(360deg); }
+
+/* Açılır menü paneli */
+.menu-panel {
+  position: absolute; left: 50%; top: 26px;
+  width: min(288px, calc(100% - 24px));
+  transform: translateX(-50%) translateY(-8px) scale(.97);
+  transform-origin: top center;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .18s ease, transform .22s ease, visibility 0s linear .22s;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid rgba(var(--ink-rgb), .55);
+  border-radius: 16px; padding: 12px;
+  max-height: min(78vh, 560px); overflow-y: auto; overscroll-behavior: contain;
+  box-shadow: 0 18px 34px -12px rgba(0,0,0,.6);
+}
+.menu-panel.open {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+  transition-delay: 0s;
+}
+.menu-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  padding: 2px 4px 8px; margin-bottom: 10px;
+  border-bottom: 1px solid rgba(var(--ink-rgb), .2);
+  font-family: var(--f-display); font-size: 9px; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--ink2);
+}
+.menu-date {
+  font-family: var(--f-body); font-size: 12px; font-style: italic;
+  letter-spacing: 0; text-transform: none; color: var(--ink);
+}
+.menu-seg {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border: 1px solid rgba(var(--ink-rgb), .45); border-radius: 10px; overflow: hidden;
+}
+.menu-seg button + button { border-left: 1px solid rgba(var(--ink-rgb), .3); }
+.menu-seg button, .menu-item {
+  appearance: none; border: 0; background: transparent; color: inherit; cursor: pointer;
+  font-family: var(--f-display); font-size: 10px; font-weight: 700; letter-spacing: .08em;
+  padding: 10px 4px; transition: background .15s ease;
+}
+.menu-seg button:hover, .menu-item:hover { background: rgba(var(--ink-rgb), .09); }
+.menu-seg button[data-act="today"] { background: rgba(var(--ink-rgb), .06); }
+.menu-field {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 10px; padding: 0 4px;
+  font-family: var(--f-body); font-size: 13px;
+}
+.menu-field input {
+  font: inherit; color: inherit; background: transparent; min-width: 0;
+  border: 1px solid rgba(var(--ink-rgb), .45); border-radius: 8px; padding: 5px 8px;
+}
+.menu-item {
+  display: flex; width: 100%; justify-content: center; align-items: center; gap: 8px;
+  margin-top: 10px; letter-spacing: .16em;
+  border: 1px solid rgba(var(--ink-rgb), .45); border-radius: 10px;
+}
+.menu-item svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Yazdırma: her zaman açık renk, araç çubuğu gizli */
+@media print {
+  :root[data-theme="dark"] {
+    --paper: #f0e8d0;
+    --paper2: #e8dfc4;
+    --ink: #0d0d0d;
+    --ink2: #3a2e1a;
+    --line: #0d0d0d;
+    --gold: #7a6030;
+    --ink-rgb: 13,13,13;
+    --ink2-rgb: 58,46,26;
+    --glow: 139,110,60;
+    --leaf-hi: #f8f0d8;
+    --leaf-mid: #f0e8d0;
+    --leaf-lo: #e8dfc4;
+    --row-top: #ede4ca;
+    --leaf-border: #9a8a70;
+    --body-bg: #3a3028;
+    --body-g1: #2a2018;
+    --body-g2: #1e1810;
+    --accent: #b3412e;
+  }
+  body { background: #fff; padding: 0; }
+  .wrap::after, .dock-anchor { display: none; }
+  .leaf { box-shadow: none; }
+}
+
+.menu-group { margin-top: 12px; }
+.menu-label {
+  display: block; padding: 0 4px 5px;
+  font-family: var(--f-display); font-size: 9px; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--ink2);
+}
+.menu-seg-2 { grid-template-columns: 1fr 1fr; }
+.menu-seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.menu-seg button[aria-pressed="true"]:hover { background: var(--ink); }
+.menu-seg .pv { font-size: 1.35em; font-weight: 400; margin-right: .4em; letter-spacing: 0; }
+.menu-seg .pv-rika   { font-family: 'Aref Ruqaa', serif; }
+.menu-seg .pv-matbaa { font-family: 'Amiri', serif; }
+.menu-seg .pv-serif  { font-family: 'IM Fell English', Georgia, serif; font-size: 1.2em; font-weight: 400; letter-spacing: 0; }
+.menu-seg .pv-arial  { font-family: Arial, Helvetica, sans-serif; font-size: 1em; letter-spacing: 0; }
+
+.menu-seg button[data-font="latin:arial"] { font-family: Arial, Helvetica, sans-serif; letter-spacing: .03em; }
+.menu-about { margin-top: 12px; border: 1px solid rgba(var(--ink-rgb), .45); border-radius: 10px; }
+.menu-about summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 8px; border-radius: 10px;
+  font-family: var(--f-display); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  transition: background .15s ease;
+}
+.menu-about summary::-webkit-details-marker { display: none; }
+.menu-about summary:hover { background: rgba(var(--ink-rgb), .09); }
+.menu-about summary::after {
+  content: ''; width: 6px; height: 6px; margin-top: -3px;
+  border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg); transition: transform .2s ease, margin .2s ease;
+}
+.menu-about[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.menu-about[open] summary { border-bottom: 1px solid rgba(var(--ink-rgb), .25); border-radius: 10px 10px 0 0; }
+.about-body {
+  padding: 10px 12px 12px;
+  font-family: var(--f-body); font-size: 12px; line-height: 1.5; color: var(--ink);
+}
+.about-body p + p { margin-top: 7px; }
+.about-body .about-note { font-size: 10.5px; font-style: italic; color: var(--ink2); }
+.about-body .about-sign {
+  margin-top: 9px; padding-top: 8px; border-top: 1px dotted rgba(var(--ink-rgb), .45);
+  font-family: var(--f-display); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2);
+}
+.menu-seg button { align-items: center; }
 </style>
 </head>
 
@@ -609,6 +854,62 @@ body {
 
   <!-- 2. DEV RAKAMLAR ─────────────────────────────── -->
   <div class="hr hr--thick"></div>
+  <!-- Araç çubuğu: Rumi ile Hicri arasındaki orta çizgi üstünde -->
+  <div class="dock-anchor">
+    <div class="dock" role="toolbar" aria-label="Araçlar">
+      <button class="dock-btn menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="i-menu"><path d="M4.5 8.5h15"/><path d="M4.5 15.5h9"/></g>
+          <g class="i-close"><path d="M6.5 6.5l11 11"/><path d="M17.5 6.5l-11 11"/></g>
+        </svg>
+      </button>
+      <span class="dock-sep"></span>
+      <button class="dock-btn theme-btn" id="themeBtn" type="button" aria-label="Koyu moda geç" title="Koyu moda geç">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="ico-moon"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4a8.2 8.2 0 1 0 10.3 10.3z"/></g>
+          <g class="ico-sun"><circle cx="12" cy="12" r="3.7"/><path d="M12 3.4v2.1M12 18.5v2.1M3.4 12h2.1M18.5 12h2.1M5.9 5.9l1.5 1.5M16.6 16.6l1.5 1.5M5.9 18.1l1.5-1.5M16.6 7.4l1.5-1.5"/></g>
+        </svg>
+      </button>
+    </div>
+
+    <div class="menu-panel" id="menuPanel" role="menu" aria-label="Takvim menüsü" aria-hidden="true">
+      <div class="menu-head"><span>Takvim</span><span class="menu-date" id="menuDateLabel"></span></div>
+      <div class="menu-seg" role="group" aria-label="Gün seç">
+        <button type="button" role="menuitem" data-act="prev">‹ Önceki</button>
+        <button type="button" role="menuitem" data-act="today">Bugün</button>
+        <button type="button" role="menuitem" data-act="next">Sonraki ›</button>
+      </div>
+      <label class="menu-field"><span>Tarihe git</span><input type="date" id="menuDate" min="1900-01-01" max="2100-12-31"></label>
+      <div class="menu-group" role="group" aria-label="Arap hattı">
+        <span class="menu-label">Arap hattı</span>
+        <div class="menu-seg menu-seg-2">
+          <button type="button" data-font="ar:rika" aria-pressed="true"><span class="pv pv-rika">رقعة</span>Rika</button>
+          <button type="button" data-font="ar:matbaa" aria-pressed="false"><span class="pv pv-matbaa">مطبعة</span>Matbaa</button>
+        </div>
+      </div>
+      <div class="menu-group" role="group" aria-label="Latin yazı">
+        <span class="menu-label">Latin yazı</span>
+        <div class="menu-seg menu-seg-2">
+          <button type="button" data-font="latin:serif" aria-pressed="true"><span class="pv pv-serif">Aa</span>Tırnaklı</button>
+          <button type="button" data-font="latin:arial" aria-pressed="false"><span class="pv pv-arial">Aa</span>Arial</button>
+        </div>
+      </div>
+      <button type="button" role="menuitem" class="menu-item" data-act="print">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>
+        YAZDIR
+      </button>
+      <details class="menu-about">
+        <summary>Hakkımızda</summary>
+        <div class="about-body">
+          <p>Bu sayfa, 1911 tarihli çok dilli bir İstanbul takvim yaprağından (A. Zellich Fils) esinlenen dijital bir takvim yaprağıdır.</p>
+          <p>Her gün Hicri, Rumi, Jülyen, Miladi, Celali ve İbrani takvimlerine göre kendiliğinden güncellenir.</p>
+          <p class="about-note">Vakitler İstanbul için astronomik hesapla bulunur; Diyanet'in yayımladığı vakitlerden birkaç dakika farklı olabilir. Hicri tarih Ümmü'l-Kurâ takvimine göredir, ay başlarında bir gün fark edebilir.</p>
+          <p class="about-sign">Geliştirici: Süleyman Çetin · İstanbul</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
   <div class="big-numbers">
     <div class="big-num"><div class="big-num-label"><b>رومي</b>RUMİ</div><span class="num" id="rumi-day"></span></div>
     <div class="big-num-divider"></div>
@@ -701,7 +1002,7 @@ body {
       <span class="foot-day-line">
         <span id="foot-day-of-year"></span> — <span id="foot-days-left"></span>
       </span>
-      <span class="foot-firm">DÉPOSÉ — SÜLEYMAN ÇETİN — CONSTANTINOPLE</span>
+      <span class="foot-firm">DÉPOSÉ — SÜLEYMAN ÇETİN — İSTANBUL</span>
     </div>
     <span class="foot-num" id="foot-num-r"></span>
   </div>
@@ -922,9 +1223,9 @@ const SAINTS_FR  = ['Saint Basile','Sainte Geneviève','Saint Blaise','Saint Gil
 // ═══════════════════════════════════════════════
 // ANA DOLDURMA — her açılışta çalışır
 // ═══════════════════════════════════════════════
-function fill() {
+function fill(dateOverride) {
   // Lokal (tarayıcı) tarihi kullan — UTC değil
-  const _now = new Date();
+  const _now = dateOverride || new Date();
   const now  = new Date(_now.getFullYear(), _now.getMonth(), _now.getDate(), 12, 0, 0);
   const dow = now.getDay();
   const d   = now.getDate();
@@ -968,7 +1269,7 @@ function fill() {
   const og = ogleVakti(now);
   $('vakit-ar').textContent   = '\u0648\u0642\u062a \u0638\u0647\u0631';
   $('vakit-tr').textContent   = 'Vakt-i Zuhr \u00b7 \u0130st.';
-  $('vakit-saat').innerHTML   = toE(og.hh) + '<span class="sep">\u00b7</span>' + toE(String(og.mm).padStart(2,'0'));
+  $('vakit-saat').innerHTML   = toE(og.hh) + '\u200e<span class="sep">\u00b7</span>\u200e' + toE(String(og.mm).padStart(2,'0'));
 
   // ── BULGARCA ──
   $('cyr-num-l').textContent   = d;
@@ -1021,7 +1322,111 @@ function fill() {
   $('foot-days-left').textContent   = daysLeft + ' G\xfcn Kald\u0131';
 }
 
-fill();
+// ═══════════════════════════════════════════════
+// ARAÇ ÇUBUĞU: menü (gün gezintisi) + açık/koyu mod
+// ═══════════════════════════════════════════════
+const TR_MONTHS = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran',
+                   'Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const MIN_D = new Date(1900, 0, 1, 12), MAX_D = new Date(2100, 11, 31, 12); // Jülyen = Miladi − 13 gün bu aralıkta geçerli
+let viewDate = null;      // null = bugün (otomatik güncellenir)
+let renderedKey = '';
+
+const keyOf  = d => d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+const noonOf = d => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0);
+const clampD = d => d < MIN_D ? MIN_D : (d > MAX_D ? MAX_D : d);
+const inputVal = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+function render() {
+  const today = new Date();
+  const d = viewDate || noonOf(today);
+  renderedKey = keyOf(today);
+  fill(d);
+  $('menuBtn').classList.toggle('shifted', !!viewDate);
+  $('menuDate').value = inputVal(d);
+  $('menuDateLabel').textContent = d.getDate() + ' ' + TR_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+}
+function setView(d) {
+  d = noonOf(clampD(d));
+  viewDate = (keyOf(d) === keyOf(new Date())) ? null : d;
+  render();
+}
+
+const menuBtn = $('menuBtn'), menuPanel = $('menuPanel');
+function fitMenu() {
+  // Panel kağıdın alt kenarından taşmasın; sığmazsa içeride kaydırılır
+  const leaf = document.querySelector('.leaf').getBoundingClientRect();
+  const top  = menuPanel.parentElement.getBoundingClientRect().top + 26;   // .menu-panel { top: 26px }
+  menuPanel.style.maxHeight = Math.max(180, Math.min(560, leaf.bottom - top - 14)) + 'px';
+}
+function fitMenu() {
+  // Panel, yaprağın dışına taşmasın: kalan yüksekliğe göre sınırla
+  const leaf = menuPanel.closest('.leaf');
+  if (!leaf) return;
+  const anchorTop = menuPanel.parentElement.getBoundingClientRect().top;
+  const avail = leaf.getBoundingClientRect().bottom - (anchorTop + 26) - 14;
+  menuPanel.style.maxHeight = Math.max(220, Math.floor(avail)) + 'px';
+}
+function setMenu(open) {
+  if (open) fitMenu();
+  menuPanel.classList.toggle('open', open);
+  menuPanel.setAttribute('aria-hidden', String(!open));
+  menuBtn.setAttribute('aria-expanded', String(open));
+}
+window.addEventListener('resize', () => { if (menuPanel.classList.contains('open')) fitMenu(); });
+
+menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menuPanel.classList.contains('open')); });
+document.addEventListener('click', e => {
+  if (!menuPanel.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menuPanel.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+});
+// Yazı tipi seçimi: Rika / Matbaa  ·  Tırnaklı / Arial
+function applyFont(kind, val, save) {
+  document.documentElement.setAttribute('data-' + kind, val);
+  if (save) { try { localStorage.setItem('zellich-' + kind, val); } catch (e) {} }
+  menuPanel.querySelectorAll('[data-font^="' + kind + ':"]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.font === kind + ':' + val));
+  });
+}
+['ar', 'latin'].forEach(k => applyFont(k, document.documentElement.getAttribute('data-' + k), false));
+
+menuPanel.addEventListener('click', e => {
+  const f = e.target.closest('[data-font]');
+  if (f) { const p = f.dataset.font.split(':'); applyFont(p[0], p[1], true); return; }
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const cur = viewDate || noonOf(new Date());
+  const act = b.dataset.act;
+  if (act === 'today') { viewDate = null; render(); }
+  else if (act === 'prev') setView(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() - 1, 12));
+  else if (act === 'next') setView(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1, 12));
+  else if (act === 'print') { setMenu(false); setTimeout(() => window.print(), 80); }
+});
+$('menuDate').addEventListener('change', e => {
+  const p = e.target.value.split('-').map(Number);
+  if (p.length === 3 && p.every(Boolean)) setView(new Date(p[0], p[1] - 1, p[2], 12));
+});
+
+// Açık / koyu mod
+function applyTheme(t, save) {
+  document.documentElement.setAttribute('data-theme', t);
+  if (save) { try { localStorage.setItem('zellich-theme', t); } catch (e) {} }
+  const b = $('themeBtn'), txt = t === 'dark' ? 'Açık moda geç' : 'Koyu moda geç';
+  b.setAttribute('aria-label', txt); b.title = txt;
+}
+$('themeBtn').addEventListener('click', e => {
+  const b = e.currentTarget;
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+});
+applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+
+// Bugüne bakılıyorsa gece yarısı geçince kendiliğinden yenile
+window.addEventListener('resize', () => { if (menuPanel.classList.contains('open')) fitMenu(); });
+setInterval(() => { if (!viewDate && keyOf(new Date()) !== renderedKey) render(); }, 30000);
+
+render();
 </script>
 </body>
 </html>
